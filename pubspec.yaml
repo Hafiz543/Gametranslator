@@ -1,0 +1,34 @@
+name: game_translator
+description: "Terjemah Game — penerjemah bahasa game all-in-one (XML/JSON/TXT/CSV/ZIP). Pilih file game, deteksi otomatis letak dialog/teks, translate EN ke ID, export dengan format asli."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # Pilih file dari HP (Storage Access Framework) + simpan hasil.
+  file_picker: ^8.3.7
+  # HTTP untuk API translate gratis (tanpa API key).
+  http: ^1.2.2
+  # Parsing XML (Spells.xml dsb).
+  xml: ^6.5.0
+  # Unzip / re-zip paket asset game.
+  archive: ^4.0.7
+  # Buka folder Download & bagikan hasil export.
+  path_provider: ^2.1.5
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - test_assets/
