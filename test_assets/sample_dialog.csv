@@ -1,0 +1,4 @@
+id,name,text,note
+1,Hero,"Hello, traveler! Welcome to our village.",greeting
+2,Villager,"The monsters attacked us last night.",warning
+3,Shopkeeper,"Would you like to buy a potion? It costs 50 gold.",shop
