@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'models/detected_string.dart';
+import 'services/ai_exchange.dart';
 import 'services/detector.dart';
 import 'services/exporter.dart';
 import 'services/translator.dart';
@@ -233,6 +234,119 @@ class _HomePageState extends State<HomePage> {
         _status = '';
       });
     }
+  }
+
+  // ------------------------------------------- Export / Import AI ------
+  /// Nama dasar file export buat AI: stem file input + "-untuk-AI",
+  /// atau "game" kalau inputnya ZIP.
+  String _aiStem() {
+    if (_isZip || _inputName == null) return 'game';
+    final parts = _inputName!.split('.');
+    return parts.length > 1
+        ? parts.sublist(0, parts.length - 1).join('.')
+        : _inputName!;
+  }
+
+  /// Export dialog yang dipilih ke satu file buat diterjemahkan AI
+  /// (JSON atau TXT). Isi file: id + teks asli, terjemahan kosong.
+  Future<void> _exportForAi({required bool json}) async {
+    if (_scan == null) return;
+    final selected = _items.where((i) => i.selected).toList();
+    if (selected.isEmpty) {
+      setState(() => _error = 'Tidak ada teks yang dipilih.');
+      return;
+    }
+    final sourceName = _inputName ?? 'game';
+    final ext = json ? 'json' : 'txt';
+    final content = json
+        ? AiExchange.exportJson(selected, sourceName: sourceName)
+        : AiExchange.exportTxt(selected, sourceName: sourceName);
+    final outName = '${_aiStem()}-untuk-AI.$ext';
+    setState(() {
+      _error = null;
+      _status = 'Menyiapkan file untuk AI ...';
+    });
+    try {
+      final uri = await FilePickerPlatform.instance.saveFile(
+        dialogTitle:
+            json ? 'Simpan file JSON buat AI' : 'Simpan file TXT buat AI',
+        fileName: outName,
+        bytes: Uint8List.fromList(utf8.encode(content)),
+        mimeType: _mimeTypeFor(outName),
+      );
+      if (uri != null) {
+        setState(() => _status =
+            '${selected.length} teks diexport ke $outName. Kirim file ini '
+            'ke AI, minta AI mengisi "translation" (JSON) / membalas '
+            'format [001] yang sama (TXT). Jangan ubah nomor dan kode '
+            'seperti \\C[14].');
+      } else {
+        final dir = await getTemporaryDirectory();
+        final tmp = File('${dir.path}/$outName');
+        await tmp.writeAsBytes(utf8.encode(content));
+        await SharePlus.instance.share(
+          ShareParams(files: [XFile(tmp.path)], text: 'File $outName'),
+        );
+        setState(() => _status = 'Dibagikan lewat share sheet.');
+      }
+    } catch (e) {
+      setState(() {
+        _error = 'Gagal export buat AI: $e';
+        _status = '';
+      });
+    }
+  }
+
+  /// Import file hasil AI (JSON atau TXT) dan terapkan terjemahannya.
+  /// Parse dulu sampai bersih: kalau ada error fatal (JSON rusak,
+  /// id duplikat, baris tidak dikenali), TIDAK ada terjemahan yang
+  /// diubah. Setelah import berhasil, Export Hasil biasa tetap bisa
+  /// dipakai (Exporter memakai translatedText yang baru diisi).
+  Future<void> _importAi() async {
+    if (_scan == null) return;
+    final files = await FilePickerPlatform.instance.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['json', 'txt'],
+    );
+    if (files.isEmpty) return;
+    final picked = files.single;
+    late final String text;
+    try {
+      text = utf8.decode(await picked.readAsBytes());
+    } catch (_) {
+      setState(() => _error = 'Tidak bisa membaca file ${picked.name}.');
+      return;
+    }
+    final ext = picked.name.toLowerCase().split('.').last;
+    final result = ext == 'json'
+        ? AiExchange.parseJson(text)
+        : AiExchange.parseTxt(text);
+    if (!result.isValid) {
+      setState(() {
+        _error = 'Import gagal: ${result.errors.join('; ')}';
+        _status = '';
+      });
+      return;
+    }
+    final applied = AiExchange.applyTranslations(_items, result);
+    final parts = <String>[
+      '${applied.applied} diterapkan',
+      '${applied.skippedEmpty.length} kosong di-skip',
+      '${applied.missingIds.length} id hilang',
+      '${applied.unknownIds.length} id tidak dikenal',
+    ];
+    if (applied.codeWarnings.isNotEmpty) {
+      final shown = applied.codeWarnings.take(5).join(', ');
+      final rest = applied.codeWarnings.length - 5;
+      parts.add(
+        'Perhatian, kode hilang di id: $shown'
+        '${rest > 0 ? ' dan $rest lagi' : ''} — cek manual.',
+      );
+    }
+    setState(() {
+      _error = null;
+      _status = 'Import AI selesai: ${parts.join(', ')}.';
+    });
   }
 
   void _reset() {
@@ -516,6 +630,37 @@ class _HomePageState extends State<HomePage> {
             label: Text(
               _isZip ? 'Export ZIP (-ID.zip)' : 'Export File (-ID)',
             ),
+          ),
+          const SizedBox(height: 24),
+          const Divider(),
+          const Text(
+            'Terjemah lewat AI (opsional)',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Export dialog jadi satu file, kirim ke AI (mis. Muse) untuk '
+            'diterjemahkan, lalu import hasilnya balik. Nomor ID dan kode '
+            'seperti \\C[14] jangan diubah AI.',
+            style: TextStyle(color: Colors.grey),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => _exportForAi(json: true),
+            icon: const Icon(Icons.code),
+            label: const Text('Export buat AI (JSON)'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _exportForAi(json: false),
+            icon: const Icon(Icons.text_snippet),
+            label: const Text('Export buat AI (TXT)'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: _importAi,
+            icon: const Icon(Icons.upload_file),
+            label: const Text('Import hasil AI'),
           ),
           const SizedBox(height: 16),
           if (_status.isNotEmpty) Text(_status),

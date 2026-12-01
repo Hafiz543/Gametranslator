@@ -2,7 +2,7 @@ name: game_translator
 description: "Terjemah Game — penerjemah bahasa game all-in-one (XML/JSON/TXT/CSV/ZIP). Pilih file game, deteksi otomatis letak dialog/teks, translate EN ke ID, export dengan format asli."
 publish_to: 'none'
 
-version: 0.1.0+1
+version: 0.2.0+1
 
 environment:
   sdk: ^3.13.7
