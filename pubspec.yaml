@@ -12,7 +12,10 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   # Pilih file dari HP (Storage Access Framework) + simpan hasil.
-  file_picker: ^8.3.7
+  # v13 (federated, Android via android_file_picker): compileSdk ikut Flutter
+  # (36+). v8 dikompilasi ke android-34, ditolak AGP 9.1.1 karena
+  # flutter_plugin_android_lifecycle minta compileSdk >= 36.
+  file_picker: ^13.4.1
   # HTTP untuk API translate gratis (tanpa API key).
   http: ^1.2.2
   # Parsing XML (Spells.xml dsb).
@@ -20,8 +23,9 @@ dependencies:
   # Unzip / re-zip paket asset game.
   archive: ^4.0.7
   # Buka folder Download & bagikan hasil export.
+  # v13: wajib bareng file_picker v13 (win32 ^6.3.0; v10 minta win32 ^5.5.3).
   path_provider: ^2.1.5
-  share_plus: ^10.1.4
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

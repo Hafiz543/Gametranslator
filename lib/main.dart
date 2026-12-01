@@ -14,6 +14,24 @@ import 'services/exporter.dart';
 import 'services/translator.dart';
 import 'services/zip_service.dart';
 
+/// MIME type buat dialog simpan file_picker v13 (mimeType wajib diisi).
+String _mimeTypeFor(String fileName) {
+  switch (fileName.toLowerCase().split('.').last) {
+    case 'xml':
+      return 'text/xml';
+    case 'json':
+      return 'application/json';
+    case 'txt':
+      return 'text/plain';
+    case 'csv':
+      return 'text/csv';
+    case 'zip':
+      return 'application/zip';
+    default:
+      return 'application/octet-stream';
+  }
+}
+
 void main() {
   runApp(const GameTranslatorApp());
 }
@@ -67,17 +85,21 @@ class _HomePageState extends State<HomePage> {
       _error = null;
       _status = '';
     });
-    final result = await FilePicker.platform.pickFiles(
+    // file_picker v13: FilePicker.platform dihapus; pakai
+    // FilePickerPlatform.instance. pickFiles langsung mengembalikan
+    // List<PlatformFile> (kosong kalau user batal), tanpa withData —
+    // isinya dibaca lewat readAsBytes() (jalan juga buat content:// di Android).
+    final files = await FilePickerPlatform.instance.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['xml', 'json', 'txt', 'csv', 'zip'],
-      withData: true,
     );
-    if (result == null || result.files.isEmpty) return;
-    final picked = result.files.single;
+    if (files.isEmpty) return;
+    final picked = files.single;
     final name = picked.name;
-    final bytes = picked.bytes ??
-        (picked.path != null ? await File(picked.path!).readAsBytes() : null);
-    if (bytes == null) {
+    late final Uint8List bytes;
+    try {
+      bytes = await picked.readAsBytes();
+    } catch (_) {
       setState(() => _error = 'Tidak bisa membaca file $name.');
       return;
     }
@@ -185,18 +207,24 @@ class _HomePageState extends State<HomePage> {
         return;
       }
       // Simpan lewat dialog simpan; kalau user batal, tawarkan share sheet.
-      final path = await FilePicker.platform.saveFile(
+      // file_picker v13: saveFile mengembalikan Uri? (bukan String?) dan
+      // mimeType wajib diisi.
+      final uri = await FilePickerPlatform.instance.saveFile(
         dialogTitle: 'Simpan hasil terjemahan',
         fileName: outName,
         bytes: Uint8List.fromList(outBytes),
+        mimeType: _mimeTypeFor(outName),
       );
-      if (path != null) {
-        setState(() => _status = 'Tersimpan: $path');
+      if (uri != null) {
+        setState(() => _status = 'Tersimpan: ${uri.path}');
       } else {
         final dir = await getTemporaryDirectory();
         final tmp = File('${dir.path}/$outName');
         await tmp.writeAsBytes(outBytes);
-        await Share.shareXFiles([XFile(tmp.path)], text: 'Hasil $outName');
+        // share_plus v13: Share.shareXFiles deprecated; pakai SharePlus.
+        await SharePlus.instance.share(
+          ShareParams(files: [XFile(tmp.path)], text: 'Hasil $outName'),
+        );
         setState(() => _status = 'Dibagikan lewat share sheet.');
       }
     } catch (e) {
