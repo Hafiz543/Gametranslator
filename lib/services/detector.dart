@@ -4,6 +4,10 @@ import 'package:xml/xml.dart';
 
 import '../models/detected_string.dart';
 
+/// Satu string yang terdeteksi di JSON: path-nya (key String / index
+/// int) + teksnya + label arti (khusus RPG Maker, mis. 'dialog').
+typedef _JsonHit = ({List<dynamic> path, String text, String? tag});
+
 /// Deteksi otomatis string yang bisa diterjemahkan di file game.
 ///
 /// Didukung: XML, JSON, TXT (gaya story Arknights), CSV.
@@ -47,6 +51,7 @@ class Detector {
     'description',
     'desc',
     'name',
+    'displayname',
     'title',
     'subtitle',
     'message',
@@ -219,7 +224,17 @@ class Detector {
     final base = filePath.split('/').last;
     try {
       final decoded = jsonDecode(content);
-      _walkJson(decoded, '', base, items);
+      for (final hit in _scanJson(decoded)) {
+        final label = _jsonPathLabel(hit.path);
+        final suffix = hit.tag != null ? ' · ${hit.tag}' : '';
+        items.add(DetectedString(
+          filePath: '',
+          location: '$base > $label$suffix',
+          originalText: hit.text,
+          kind: SourceKind.json,
+          refIndex: items.length,
+        ));
+      }
     } catch (_) {
       // JSON rusak: tidak ada yang bisa dideteksi dengan aman.
     }
@@ -231,40 +246,160 @@ class Detector {
     );
   }
 
-  static void _walkJson(
+  /// Kumpulkan semua string terdeteksi di JSON, dalam urutan traversal.
+  static List<_JsonHit> _scanJson(dynamic node) {
+    final hits = <_JsonHit>[];
+    _collectJson(node, [], hits);
+    return hits;
+  }
+
+  /// Kumpulkan path JSON semua string terdeteksi, urut sama dengan deteksi.
+  /// Dipakai Exporter supaya refIndex -> path selalu cocok dengan deteksi
+  /// (aturan deteksi tidak boleh diduplikasi di dua tempat).
+  static List<List<dynamic>> collectJsonPaths(dynamic decoded) {
+    return _scanJson(decoded).map((h) => h.path).toList();
+  }
+
+  /// Path JSON -> label lokasi, mis. ['stages', 0, 'dialogue', 0, 'text']
+  /// jadi 'stages[0].dialogue[0].text'.
+  static String _jsonPathLabel(List<dynamic> path) {
+    final buf = StringBuffer();
+    for (var i = 0; i < path.length; i++) {
+      final p = path[i];
+      if (p is int) {
+        buf.write('[$p]');
+      } else {
+        if (i > 0) buf.write('.');
+        buf.write(p);
+      }
+    }
+    return buf.toString();
+  }
+
+  static void _collectJson(
     dynamic node,
-    String path,
-    String base,
-    List<DetectedString> items,
+    List<dynamic> path,
+    List<_JsonHit> hits,
   ) {
     if (node is Map) {
+      // --- RPG Maker: event dengan daftar perintah (CommonEvents.json,
+      // Map*.json, Troops.json). Hanya teks tampil yang diambil; perintah
+      // (356), script (355/655), nama file suara, nama event, dan rumus
+      // (122) di-skip. Map yang punya "list" tidak punya "pages".
+      final list = node['list'];
+      if (_isRpgMakerCommandList(list)) {
+        _collectRpgMakerCommands(list as List, [...path, 'list'], hits);
+        return;
+      }
+      final pages = node['pages'];
+      if (pages is List) {
+        var handled = false;
+        for (var i = 0; i < pages.length; i++) {
+          final page = pages[i];
+          if (page is Map) {
+            final pageList = page['list'];
+            if (_isRpgMakerCommandList(pageList)) {
+              _collectRpgMakerCommands(
+                  pageList as List, [...path, 'pages', i, 'list'], hits);
+              handled = true;
+            }
+          }
+        }
+        if (handled) return; // sisa key event (image, dsb.) bukan teks.
+      }
+      // --- JSON biasa.
       node.forEach((key, value) {
-        final childPath =
-            path.isEmpty ? key.toString() : '$path.${key.toString()}';
+        final childPath = [...path, key.toString()];
         if (value is String) {
           final lower = key.toString().toLowerCase();
           final take = jsonTextKeys.contains(lower)
               ? isTranslatable(value)
               : _looksLikeSentence(value);
-          if (take) {
-            items.add(DetectedString(
-              filePath: '',
-              location: '$base > $childPath',
-              originalText: value,
-              kind: SourceKind.json,
-              refIndex: items.length,
-            ));
-          }
+          if (take) hits.add((path: childPath, text: value, tag: null));
         } else {
-          _walkJson(value, childPath, base, items);
+          _collectJson(value, childPath, hits);
         }
       });
     } else if (node is List) {
       for (var i = 0; i < node.length; i++) {
-        _walkJson(node[i], '$path[$i]', base, items);
+        final el = node[i];
+        final childPath = [...path, i];
+        if (el is String) {
+          // String polos di dalam list (mis. array dialog): hanya kalau
+          // mirip kalimat — id / kode pendek tetap di-skip.
+          if (_looksLikeSentence(el)) {
+            hits.add((path: childPath, text: el, tag: null));
+          }
+        } else {
+          _collectJson(el, childPath, hits);
+        }
       }
     }
     // Angka / bool / null di-skip.
+  }
+
+  /// Daftar perintah RPG Maker: list yang semua elemennya Map dan
+  /// minimal satu punya `code` (int) + `parameters` (List).
+  static bool _isRpgMakerCommandList(dynamic value) {
+    if (value is! List || value.isEmpty) return false;
+    var commands = 0;
+    for (final el in value) {
+      if (el is! Map) return false;
+      if (el['code'] is int && el['parameters'] is List) commands++;
+    }
+    return commands > 0;
+  }
+
+  /// Perintah RPG Maker yang teksnya tampil di game:
+  /// 401 = baris dialog, 405 = teks berjalan, 102 = pilihan.
+  /// Perintah lain (356 plugin command, 355/655 script, 250 suara,
+  /// 122 rumus, 108/408 komentar, 402 cabang pilihan, ...) di-skip.
+  static void _collectRpgMakerCommands(
+    List commands,
+    List<dynamic> path,
+    List<_JsonHit> hits,
+  ) {
+    for (var i = 0; i < commands.length; i++) {
+      final cmd = commands[i] as Map;
+      final code = cmd['code'] as int;
+      final params = cmd['parameters'] as List;
+      if (code == 401 || code == 405) {
+        if (params.isNotEmpty && params[0] is String) {
+          final text = params[0] as String;
+          if (_isRpgMakerText(text)) {
+            hits.add((
+              path: [...path, i, 'parameters', 0],
+              text: text,
+              tag: code == 401 ? 'dialog' : 'teks berjalan',
+            ));
+          }
+        }
+      } else if (code == 102) {
+        if (params.isNotEmpty && params[0] is List) {
+          final choices = params[0] as List;
+          for (var j = 0; j < choices.length; j++) {
+            final choice = choices[j];
+            if (choice is String && _isRpgMakerText(choice)) {
+              hits.add((
+                path: [...path, i, 'parameters', 0, j],
+                text: choice,
+                tag: 'pilihan',
+              ));
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /// Teks RPG Maker layak diterjemahkan kalau setelah kode escape
+  /// (\C[14], \V[181], \n, ...) dihapus masih ada hurufnya.
+  /// Mencegah baris yang isinya cuma kode warna ikut ke-detect.
+  static bool _isRpgMakerText(String text) {
+    final stripped = text
+        .replaceAll(RegExp(r'\\[A-Za-z]+\[[^\]]*\]'), '')
+        .replaceAll(RegExp(r'\\[A-Za-z]'), '');
+    return isTranslatable(stripped);
   }
 
   // ------------------------------------------------------------ TXT ------

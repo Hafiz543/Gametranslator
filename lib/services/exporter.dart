@@ -94,47 +94,16 @@ class Exporter {
     Map<int, DetectedString> selected,
   ) {
     final decoded = jsonDecode(content);
-    // Petakan refIndex -> JSON path dengan deteksi ulang.
-    final probe = Detector.detect('probe.json', content)!;
-    final paths = <int, List<dynamic>>{};
-    _collectJsonPaths(decoded, [], probe, paths);
+    // Petakan refIndex -> JSON path lewat deteksi yang sama persis
+    // (Detector.collectJsonPaths), supaya tidak pernah meleset.
+    final paths = Detector.collectJsonPaths(decoded);
     final copy = jsonDecode(content);
     for (final entry in selected.entries) {
-      final path = paths[entry.key];
-      if (path == null) continue;
-      _setJsonPath(copy, path, entry.value.exportText);
-    }
-    return const JsonEncoder.withIndent('  ').convert(copy);
-  }
-
-  static void _collectJsonPaths(
-    dynamic node,
-    List<dynamic> path,
-    ScannedFile probe,
-    Map<int, List<dynamic>> out,
-  ) {
-    // Urutan traversal sama dengan Detector._walkJson; cocokkan berdasarkan
-    // urutan kemunculan string yang terdeteksi.
-    if (node is Map) {
-      node.forEach((key, value) {
-        final childPath = [...path, key.toString()];
-        if (value is String) {
-          final lower = key.toString().toLowerCase();
-          final take = Detector.jsonTextKeys.contains(lower)
-              ? Detector.isTranslatable(value)
-              : (value.trim().length >= 20 &&
-                  value.contains(' ') &&
-                  Detector.isTranslatable(value));
-          if (take) out[out.length] = childPath;
-        } else {
-          _collectJsonPaths(value, childPath, probe, out);
-        }
-      });
-    } else if (node is List) {
-      for (var i = 0; i < node.length; i++) {
-        _collectJsonPaths(node[i], [...path, i], probe, out);
+      if (entry.key < paths.length) {
+        _setJsonPath(copy, paths[entry.key], entry.value.exportText);
       }
     }
+    return const JsonEncoder.withIndent('  ').convert(copy);
   }
 
   static void _setJsonPath(dynamic node, List<dynamic> path, String value) {

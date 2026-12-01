@@ -165,6 +165,84 @@ void main() {
     print('Export CSV OK: header utuh, isi berubah');
   });
 
+  test('Deteksi RPG Maker CommonEvents.json: dialog ketemu, perintah di-skip', () {
+    final content =
+        File('test_assets/rpgmaker_common_events.json').readAsStringSync();
+    final scanned = Detector.detect('CommonEvents.json', content)!;
+    print('RPG Maker CommonEvents: ${scanned.items.length} string ketemu');
+    for (final it in scanned.items) {
+      print('  - ${it.location} = "${it.originalText}"');
+    }
+    // Dialog 401 (termasuk yang pendek "Stop") + pilihan 102 + teks
+    // berjalan 405 = 6. Baris yang isinya cuma kode warna (\C[14]) di-skip.
+    expect(scanned.items.length, 6);
+    expect(scanned.items[0].originalText,
+        'This event has not been released yet.');
+    expect(scanned.items[0].location, contains('dialog'));
+    expect(scanned.items[1].originalText,
+        contains('Please indicate the desired location.'));
+    expect(scanned.items[2].originalText, 'Stop');
+    expect(scanned.items[3].originalText, 'Yes');
+    expect(scanned.items[3].location, contains('pilihan'));
+    expect(scanned.items[4].originalText, 'No, thanks');
+    expect(scanned.items[5].originalText,
+        'Long ago, in a far away land...');
+    expect(scanned.items[5].location, contains('teks berjalan'));
+    // Yang di-skip: perintah plugin, nama file suara, nama event,
+    // script, rumus, komentar, dan cabang pilihan 402 (duplikat 102).
+    for (final bad in [
+      'Heal7',
+      'setBalloonLoop',
+      'イベント開始',
+      'Fortune Teller',
+      'can be',
+      'developer comment',
+      r'$gameVariables',
+    ]) {
+      expect(scanned.items.any((i) => i.originalText.contains(bad)), isFalse,
+          reason: '"$bad" tidak boleh ke-detect');
+    }
+  });
+
+  test('Export RPG Maker CommonEvents.json: hanya teks tampil yang berubah', () {
+    final content =
+        File('test_assets/rpgmaker_common_events.json').readAsStringSync();
+    final scanned = Detector.detect('CommonEvents.json', content)!;
+    for (final it in scanned.items) {
+      it.translatedText = '[ID] ${it.originalText}';
+    }
+    final out = Exporter.exportTextFile(scanned, scanned.items);
+    final decoded = jsonDecode(out) as List<dynamic>;
+    final ev1 = decoded[1] as Map<String, dynamic>;
+    final ev2 = decoded[2] as Map<String, dynamic>;
+    // Dialog 401 berubah di tempat yang tepat.
+    expect((ev1['list'] as List)[1]['parameters'][0],
+        startsWith('[ID] This event'));
+    expect((ev2['list'] as List)[1]['parameters'][0],
+        contains('Please indicate'));
+    expect((ev2['list'] as List)[2]['parameters'][0], '[ID] Stop');
+    // Pilihan 102 berubah, cabang 402-nya tetap (teks yang sama,
+    // tapi itu label cabang, bukan teks tampil).
+    expect((ev2['list'] as List)[4]['parameters'][0][0], '[ID] Yes');
+    expect((ev2['list'] as List)[4]['parameters'][0][1], '[ID] No, thanks');
+    expect((ev2['list'] as List)[5]['parameters'][1], 'Yes');
+    // Teks berjalan 405 berubah.
+    expect((ev2['list'] as List)[9]['parameters'][0],
+        startsWith('[ID] Long ago'));
+    // Yang lain tidak berubah: perintah, nama suara, nama event, script,
+    // rumus, komentar.
+    expect((ev1['list'] as List)[2]['parameters'][0], 'setBalloonLoop 0 0');
+    expect((ev1['list'] as List)[3]['parameters'][0]['name'], 'Heal7');
+    expect(ev1['name'], 'イベント開始');
+    expect(ev2['name'], 'Fortune Teller');
+    expect((ev2['list'] as List)[6]['parameters'][0],
+        r'$gameVariables.setValue(1, 5);');
+    expect((ev2['list'] as List)[7]['parameters'][4], "'can be'");
+    expect((ev2['list'] as List)[8]['parameters'][0],
+        contains('developer comment'));
+    print('Export RPG Maker OK: dialog/pilihan berubah, perintah utuh');
+  });
+
   test('Translator: placeholder tidak ikut diterjemahkan', () {
     const text = 'Deal {0} damage to %s and gain <color>bonus</color> [note]';
     final (protected, placeholders) =
