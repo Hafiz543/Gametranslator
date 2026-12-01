@@ -255,6 +255,24 @@ void main() {
     print('Placeholder OK: $placeholders');
   });
 
+  test('Translator: kode escape RPG Maker dilindungi', () {
+    // \C[14] (warna), \V[181] (variabel), \n (ganti baris) harus jadi
+    // token sebelum dikirim, lalu kembali utuh — kalau tidak, hasil
+    // translate bisa menghilangkan backslash atau merusak kodenya.
+    const text = r"Keputusan Itsuki naik \C[14]1% \C! Nilai \V[181] berubah.";
+    final (protected, placeholders) = Translator.protectPlaceholders(text);
+    expect(placeholders, [r'\C[14]', r'\C', r'\V[181]']);
+    expect(protected, isNot(contains(r'\C')));
+    expect(protected, isNot(contains(r'\V')));
+    expect(Translator.restorePlaceholders(protected, placeholders), text);
+
+    const speaker = r'\n<Fortune teller> Please indicate the location.';
+    final (protected2, placeholders2) = Translator.protectPlaceholders(speaker);
+    expect(placeholders2, [r'\n', '<Fortune teller>']);
+    expect(Translator.restorePlaceholders(protected2, placeholders2), speaker);
+    print('Escape RPG Maker OK: $placeholders + $placeholders2');
+  });
+
   test('ZIP: scan rekursif, binary di-skip, export struktur sama', () {
     // --- Bangun ZIP contoh: Spells.xml + story Arknights + JSON + PNG dummy.
     final spells = File(_spellsXml).readAsBytesSync();

@@ -11,14 +11,17 @@ import 'package:http/http.dart' as http;
 ///
 /// Placeholder dilindungi: `{0}`, `%s`, `%d`, `<tag>`, `[...]` diganti
 /// token dulu sebelum dikirim, lalu dikembalikan setelah translate, supaya
-/// tidak ikut diterjemahkan / dirusak.
+/// tidak ikut diterjemahkan / dirusak. Kode escape RPG Maker juga
+/// dilindungi: `\C[14]`, `\V[181]`, `\N[1]`, `\n`, `\G`, ... — kalau
+/// tidak, Google bisa menghilangkan backslash-nya atau menerjemahkan
+/// huruf di dalam kode (mis. `\C` jadi `\C` yang rusak).
 class Translator {
   Translator({http.Client? client}) : _client = client ?? http.Client();
 
   final http.Client _client;
 
-  static final _placeholderPattern =
-      RegExp(r'\{[^}]*\}|%[sd]|<[^>]+>|\[[^\]]*\]');
+  static final _placeholderPattern = RegExp(
+      r'\\[A-Za-z]+\[[^\]]*\]|\\[A-Za-z]|\{[^}]*\}|%[sd]|<[^>]+>|\[[^\]]*\]');
 
   /// Ganti placeholder dengan token __PH0__, __PH1__, ... .
   /// Mengembalikan (teksBertoken, daftarPlaceholderAsli).
