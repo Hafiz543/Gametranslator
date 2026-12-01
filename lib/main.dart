@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+// ignore: deprecated_member_use -- Flutter 3.50 mendepresiasi material.dart (pengganti: package:material_ui), tapi API-nya masih jalan; ignore ini supaya `flutter analyze` lolos di Actions (runner pakai Flutter 3.50.1).
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
