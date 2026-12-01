@@ -1,0 +1,756 @@
+[HEADER(key="title_test", is_skippable=true, fit_mode="BLACK_MASK")]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=0, block=true)]
+[stopmusic]
+[Dialog]
+[Delay(time=1)]
+[Background(image="bg_black",screenadapt="coverall")]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=1, block=true)]
+[Delay(time=2)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Dalam mitologi Ursus, jauh sebelum Zaman Kristal — atau mungkin di zaman yang jauh lebih awal lagi —", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nhiduplah seorang raksasa bernama Zheuzhyk.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Raksasa itu begitu tinggi, hingga manusia tak dapat melihatnya dengan mata mereka. Setiap gerakan kecilnya membentuk rupa daratan.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nDataran Barton adalah jejak langkah kakinya. Pegunungan Rudokny yang tak berujung pun nyaris tak cukup menjadi bantal saat ia terlelap.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nRaksasa dalam legenda itu tak bisa disebut baik atau jahat secara pasti. Ia hanyalah keberadaan yang besar dan sederhana, yang bisa dipandang ke atas oleh orang-orang kecil di bawahnya.", x=380,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=0.5, block=true)]
+[Image(image="73_i01_1", xScale=1, yScale=1,screenadapt="coverall",fadetime=2)]
+[Blocker(a=0.5, r=0, g=0, b=0, fadetime=1, block=true)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Namun yang sulit dijelaskan adalah, rujukan tentang makhluk raksasa seperti Zheuzhyk sering ditemukan dalam mitologi yang berbeda-beda di seluruh negeri.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nKisah-kisah serupa ini mungkin mencerminkan satu sifat yang sama dalam alam bawah sadar semua manusia:", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nKapan pun dan di mana pun, dari lubuk hati mereka, manusia mendambakan suatu kekuatan yang lebih besar — makhluk yang sangat besar, abstrak maupun nyata, yang berdiri kontras dengan keberadaan mereka yang kecil.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Manusia terbiasa memuja makhluk-makhluk besar yang diciptakan dalam imajinasi, dan mencari perwujudannya di dunia nyata.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nNamun ketika makhluk seperti itu akhirnya menampakkan diri di hadapan orang banyak dalam suatu wujud —", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nIa tak pernah gagal menghancurkan khayalan indah mereka.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[PlaySound(key="$d_avg_paper1",volume=1)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[stopmusic(fadetime=1.5)]
+[Blocker(a=0.5, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[image]
+[curtain(direction = 2,fillfrom = 1,fillto = 1, fadetime=0)]
+[curtain(direction = 6,fillfrom = 1,fillto = 1, fadetime=0)]
+[playsound(key="$d_avg_rapidbreath_female",channel="2",loop=true,volume=0.5)]
+[PlaySound(key="$d_avg_openftstprun",channel="3",volume=1)]
+[Delay(time=3.5)]
+[PlaySound(key="$dooropenquite",channel="D",volume=1)]
+[Delay(time=1.5)]
+[PlaySound(key="$d_avg_clothmovement",channel="4",volume=1)]
+[PlaySound(key="$d_avg_close_glasscabinet",channel="5",volume=1)]
+[Delay(time=1.5)]
+[playsound(key="$d_avg_rainheavy_loop",channel="r",loop=true,volume=0)]
+[PlaySound(key="$d_avg_atmosphere_horror",channel="K",loop=true,volume=0)]
+[Background(image="66_g10_instituteinterior", screenadapt="coverall", block=true)]
+[Delay(time=1)]
+[focusout(duration=0, type="bg", from=0, to=1, block=true)]
+[SoundVolume(volume=0.3,channel="2", fadetime=2)]
+[SoundVolume(volume=1,channel="r", fadetime=2)]
+[SoundVolume(volume=0.2,channel="K", fadetime=2)]
+[curtain(direction = 2,fillfrom = 1,fillto = 0.4, fadetime=4.5)]
+[curtain(direction = 6,fillfrom = 1,fillto = 0.4, fadetime=4.5)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=2, block=true)]
+[PlaySound(key="$d_avg_opencabinet",channel="1",volume=0.3)]
+[Delay(time=2.5)]
+[PlaySound(key="$d_avg_dullthunderclap",channel="T",volume=1)]
+[Delay(time=2.5)]
+[SoundVolume(volume=0,channel="2", fadetime=3)]
+[PlaySound(key="$dooropenquite",channel="D",volume=1)]
+[PlaySound(key="$d_avg_woodfloor_fts",volume=1)]
+[Delay(time=2.5)]
+[stopsound(channel="2")]
+[focusout(duration=1, type="char", from=0, to=1, block=true)]
+[charslot(slot="l",name="avg_npc_082",afrom=0,ato=0,posfrom="200,0",posto="200,0")]
+[Delay(time=0.5)]
+[PlaySound(key="$d_avg_woodfloor_fts",volume=1)]
+[charslot(slot="l",afrom=0,ato=1,posfrom="200,0",posto="300,0",duration=1.5)]
+[Delay(time=2.5)]
+[name="Suara Kesal"]Kau tahu, Boris itu memang orang gila.
+[name="Suara Kesal"]Kau juga lihat wajah sombongnya waktu bertemu Marsekal, kan? Dia dapat sedikit uang beberapa tahun ini dan itu membuatnya besar kepala.
+[name="Suara Kesal"]Kasih dia beberapa koin lagi dan dia bahkan tak akan membungkuk pada Tsar.
+[Dialog]
+[PlaySound(key="$d_avg_woodfloor_fts",volume=1)]
+[charslot(slot="l",afrom=1,ato=0,posfrom="300,0",posto="400,0",duration=1.5)]
+[Delay(time=2.5)]
+[charslot]
+[name="Suara Tak Sabar"]Dia pikir Marsekal tidak punya nyali untuk berbuat macam-macam. Sialan, kalau Marsekal tidak bisa mengumpulkan harga yang pantas? Dia mungkin langsung berbalik dan memihak Angkatan Ketiga.
+[name="Suara Tak Sabar"]Heh, siapa pun akan bermain seperti itu, kalau punya jalan keluar yang aman.
+[name="Suara Kesal"]Pengusaha picik yang duduk di atas harta karun seperti ini hanya akan berpikir bagaimana menggunakannya untuk mengisi kantongnya sendiri. Dia tak pernah sekali pun memikirkan nilai sejatinya!
+[name="Suara Kesal"]Pantas dia tidak menghormati militer Ursus seperti yang seharusnya kami terima. Dia tidak bisa memahami di atas apa negeri ini dibangun. Sungguh, tak ada yang menghargai kami sebagaimana mestinya!
+[name="Suara Kesal"]Kalau aku jadi Marsekal, sudah kugorok leher pengecut itu dan kutempelkan sidik jariku di kontrak dengan darahnya.
+[name="Suara Kesal"]Heh, kalau aku jadi Marsekal... aku akan perintahkan tentara bertempur sampai akhir, sampai setiap orang Ursus belajar menghormati kami. Tidak seperti sekarang... semua orang memandang rendah kami.
+[name="Suara Tak Sabar"]Gah... cukup omong kosong itu!
+[name="Suara Tak Sabar"]Kau serius berpikir Marsekal pernah benar-benar mendukung para idiot di Angkatan Keenam dan Kedelapan itu?
+[name="Suara Tak Sabar"]Dengan semua yang telah mereka lakukan? Mereka memang ditakdirkan gagal. Seseorang tidak bisa begitu saja memprovokasi pemberontakan di Ursus, apalagi dengan senjata dan kapal perang sesedikit itu... bahkan dengan sepuluh kali lipat dari yang mereka punya pun.
+[name="Suara Tak Sabar"]Mereka tak ada bedanya dengan para pengusaha itu. Mereka bahkan tak tahu dari mana kebanggaan Ursus berasal — tapi Marsekal sudah memahaminya sejak lama.
+[name="Suara Tak Sabar"]Jadi beruntunglah kau. Kau masih bisa menggerutu selagi bertugas, bukannya dikirim ke Utara Jauh untuk membatu bersama para Terinfeksi.
+[Dialog]
+[PlaySound(key="$d_avg_crossbowbolts_fire",volume=1)]
+[Delay(time=0.5)]
+[PlaySound(key="$d_avg_crossbow_hit",volume=1)]
+[Delay(time=0.2)]
+[PlaySound(key="$d_avg_bodyhitwall",volume=1)]
+[CameraShake(duration=0.5, xstrength=50, ystrength=50, vibrato=30, randomness=90, fadeout=true, block=false)]
+[Delay(time=0.5)]
+[name="Suara Kesal"]Apa yang kau lakukan?!
+[name="Suara Tak Sabar"]Apa yang diperintahkan kepadaku. Memastikan semua orang mati.
+[name="Suara Kesal"]Kita setidaknya bisa menyuruhnya menemukan yang lain dulu!
+[name="Suara Tak Sabar"]Jangan buang waktu lagi. Kita bahkan tak akan berada di sini hari ini kalau bajingan-bajingan berjas putih itu punya sedikit niat untuk bekerja sama.
+[name="Suara Tak Sabar"]Nah, ketemu satu. Bersembunyi di bawah meja itu.
+[Dialog]
+[PlaySound(key="$d_avg_sundries",volume=0.6)]
+[CameraShake(duration=1, xstrength=10, ystrength=10, vibrato=30, randomness=90, fadeout=true, block=false)]
+[Delay(time=1.5)]
+[PlaySound(key="$d_avg_dragbody",volume=0.6)]
+[CameraShake(duration=0.5, xstrength=10, ystrength=10, vibrato=30, randomness=90, fadeout=true, block=false)]
+[name="Suara Sangat Ketakutan"]Tidak! Tidak! Lepaskan aku!
+[CameraShake(duration=0.5, xstrength=10, ystrength=10, vibrato=30, randomness=90, fadeout=true, block=false)]
+[name="Suara Sangat Ketakutan"]Tolong! Tolong jangan bunuh aku! Akan kukatakan apa pun yang kau mau—
+[Dialog]
+[PlaySound(key="$d_avg_throatslitting",volume=1)]
+[CameraShake(duration=1, xstrength=10, ystrength=10, vibrato=30, randomness=90, fadeout=true, block=false)]
+[Delay(time=1)]
+[PlaySound(key="$d_avg_bodyhitwall",volume=1)]
+[CameraShake(duration=0.5, xstrength=10, ystrength=10, vibrato=30, randomness=90, fadeout=true, block=false)]
+[Delay(time=0.5)]
+[focusout(duration=0, type="char", from=1, to=0, block=true)]
+[name="Suara Kesal"]Bagaimana ini? Dia mau bekerja sama.
+[name="Suara Tak Sabar"]Percayalah. Akan lebih cepat kalau kita lakukan sendiri.
+[name="Suara Tak Sabar"]Terus cari. Pasti masih ada lagi.
+[name="Suara Tak Sabar"]Dan hitung jumlahnya. Ingat. Tak seorang pun boleh keluar dari tempat ini hidup-hidup.
+[name="Suara Kesal"]Aku juga mulai kesal. Tempat ini hampir tak ada ventilasi, dan bau darahnya menyengat. Ugh, sepatuku jadi lengket.
+[Dialog]
+[PlaySound(key="$d_avg_woodfloor_fts",volume=1)]
+[Delay(time=2.5)]
+[PlaySound(key="$d_avg_opencabinet",channel="1",volume=0.5)]
+[Delay(time=2.5)]
+[PlaySound(key="$dooropenquite",channel="D",volume=1)]
+[Delay(time=1.5)]
+[PlaySound(key="$d_avg_opencabinet",channel="4",volume=0.8)]
+[curtain(direction = 2,fillfrom = 0.4,fillto = 0.35, fadetime=3.5)]
+[curtain(direction = 6,fillfrom = 0.4,fillto = 0.35, fadetime=3.5)]
+[playsound(key="$d_avg_femaleexhale",channel="2",volume=0.5)]
+[Delay(time=3.5)]
+[charslot(slot="m",afrom=0,ato=0,posfrom="200,0",posto="300,0",duration=0)]
+[charslot(slot="m",name="avg_npc_082",posfrom="0,-650",posto="0,-650",afrom=0,ato=0)]
+[charslot(slot="m",action="zoom",poszoom="0.5,0.5",scale=2.5,duration=0,afrom=0,ato=0)]
+[PlaySound(key="$d_gen_thunders_amb",volume=1)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=1, g=1, b=1, fadetime=0.05, block=true)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=5.5, block=false)]
+[Delay(time=0.5)]
+[charslot(slot="m",afrom=0,ato=1,duration=0.4)]
+[PlaySound(key="$d_avg_jumpscare",channel="D",volume=1)]
+[Delay(time=2)]
+[name="Suara Kesal"]Oh... Ketemu satu.
+[name="Suara Kesal"]Ada satu lagi di sini.
+[Dialog]
+[stopsound(channel="r")]
+[stopsound(channel="K")]
+[stopmusic(fadetime=1.5)]
+[PlaySound(key="$d_avg_sundries",volume=0.6)]
+[CameraShake(duration=1.5, xstrength=10, ystrength=10, vibrato=30, randomness=90, fadeout=true, block=false)]
+[focusout(duration=0, type="bg", from=1, to=0, block=true)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=0.2, block=true)]
+[curtain(direction = 2,fillfrom = 0.3,fillto = 0, fadetime=0.5)]
+[curtain(direction = 6,fillfrom = 0.3,fillto = 0, fadetime=0.5)]
+[charslot]
+[image]
+[Image(image="73_i01_1", xScale=1, yScale=1,screenadapt="coverall",fadetime=0)]
+[Delay(time=4.5)]
+[Blocker(a=0.5, r=0, g=0, b=0, fadetime=2, block=true)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Seorang filsuf Minoa kuno pernah berkata bahwa 'Manusia, pada hakikatnya, adalah makhluk yang mencipta.'", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nMelalui karyanya, manusia mengumpulkan pengalaman yang kemudian ia gunakan untuk mencipta — secara konkret maupun abstrak — dan memecahkan masalah yang dihadapinya.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Ciptaan semacam itu memenuhi kebutuhan manusia dan meredakan ketakutannya. Di saat yang sama, ciptaan itu mencerminkan estetika dan moralnya.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nSetiap ciptaan umat manusia adalah perwujudan dari sifat-sifatnya sendiri—", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nMungkin itu proses yang sama dengan yang digunakan Sang Pencipta untuk menciptakan umat manusia.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Dan di antara semua ciptaan manusia, yang paling mencerminkan sifat bawaannya, baik maupun buruk—", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nKonsep 'bangsa' tak diragukan lagi adalah juaranya.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\n...", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_paper1",volume=1)]
+[Blocker(a=0.5, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[image]
+[Background(image="bg_graduatecore", screenadapt="coverall", block=true)]
+[Delay(time=1)]
+[playMusic(intro="$cherimp_intro", key="$cherimp_loop", volume=0.6)]
+[playsound(key="$d_avg_chaoticinstitute_amb_loop",channel="a",loop=true,volume=0)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=2, block=true)]
+[animtext(id = "at1", name = "group_location_stamp", style="avg_both", pos = "-400,-200", block = false)]<p=1>Ursus, Institut Chernobog</><p=2>Musim Semi 1077</>
+[delay(time=3)]
+[animtextclean]
+[delay(time=1)]
+[SoundVolume(volume=1,channel="a", fadetime=2)]
+[PlaySound(key="$rungeneral",volume=1)]
+[Delay(time=1)]
+[charslot(slot="m",name="avg_npc_1975_1#1$1",duration=1)]
+[Delay(time=2)]
+[name="Peneliti Penakut"]Direktur! Mereka sudah berhasil masuk ke Area D!
+[name="Peneliti Penakut"]Aku dengar... suara pertempuran... Apa mereka... apa mereka membunuh orang?
+[Dialog]
+[charslot(slot="m",name="avg_npc_2224_1#3$1",focus="m")]
+[name="Kal'tsit"]Ilia, berapa lama lagi?
+[Dialog]
+[charslot]
+[name="Ilia"]Empat puluh menit.
+[name="Ilia"]Kami sudah melakukan semua yang kami bisa, tapi masih butuh empat puluh menit lagi untuk menyelesaikan prosedur penguncian.
+[charslot(slot="m",name="avg_npc_1975_1#1$1",focus="m")]
+[name="Peneliti Penakut"]Apa kita benar-benar harus menunggu sampai benar-benar terkunci?
+[Dialog]
+[charslot]
+[name="Ilia"]Memangnya apa lagi yang bisa kita lakukan?! Kau mau aku menyerahkan benda ini ke tentara dalam keadaan utuh, membiarkannya jatuh ke tangan para jagal itu, dan membiarkan mereka membantai lebih banyak orang dengan mudahnya?
+[name="Ilia"]<i>Blyat!</i> Seumur hidup aku hidup sebagai orang gagal. Aku menolak menjadi kaki tangan para pembunuh ini bahkan dalam kematian!
+[name="Ilia"]Sudah terlambat...
+[name="Ilia"]Tapi bagaimana para jagal itu bisa mengetahui semua rahasia kami secepat ini...?
+[name="Ilia"]Ada pengkhianat di antara kita... Direktur, seseorang pasti telah menjual kita.
+[name="Ilia"]Sergei, mungkin? Seharusnya aku sadar waktu dia terus mengorek-ngorekku dengan semua pertanyaan itu.
+[name="Ilia"]<i>Blyat!</i> Pasti dia... Kenapa? Dia bisa saja menjadi orang baik...
+[charslot(slot="m",name="avg_npc_2224_1#1$1",focus="m")]
+[name="Kal'tsit"]Tenanglah, Ilia. Berpikir seperti ini tidak akan membantu kita sekarang.
+[name="Kal'tsit"]Fokuslah pada tugas yang ada. Kita masih punya kesempatan untuk menyelamatkan sesuatu.
+[Dialog]
+[charslot]
+[name="Ilia"]Direktur... Sudah terlambat bagi kita... kan?
+[name="Ilia"]Kau menerima peringatanku. Kau seharusnya tidak kembali. Bahkan denganmu di sini, kami tetap tidak akan selesai dalam—
+[charslot(slot="m",name="avg_npc_2224_1#2$1",focus="m")]
+[name="Kal'tsit"]......
+[name="Kal'tsit"]Ilia, bawa yang lain dan pergi.
+[Dialog]
+[charslot]
+[name="Ilia"]Pergi? Ke mana kami bisa pergi?
+[charslot(slot="m",name="avg_npc_2224_1#2$1",focus="m")]
+[name="Kal'tsit"]Ke Taymyr, di utara. Dekat dengan wilayah Angkatan Ketiga. Andrian tidak akan berani melakukan perburuan di sana.
+[name="Kal'tsit"]Bersembunyilah di sana dan jauhi kota-kota. Hindari kontak dengan faksi pemerintah mana pun, dan jangan percaya janji perlindungan apa pun dari Angkatan Ketiga.
+[name="Kal'tsit"]Pergi sekarang. Aku akan tinggal.
+[Dialog]
+[charslot]
+[name="Ilia"]......
+[charslot(slot="m",name="avg_npc_2224_1#1$1",focus="m")]
+[name="Kal'tsit"]Ilia?
+[Dialog]
+[charslot]
+[name="Ilia"]Tidak... Aku akan tinggal di belakang.
+[charslot(slot="m",name="avg_npc_2224_1#1$1",focus="m")]
+[name="Kal'tsit"]Ilia.
+[Dialog]
+[charslot]
+[name="Ilia"]Aku tidak akan lari. Aku tidak bisa. Kau tidak seharusnya mempercayakan nyawa rekan-rekan kita kepada orang sepertiku!
+[name="Ilia"]Direktur Kal'tsit... Tidak, guruku. Negeri ini jauh lebih membutuhkanmu daripada aku. Kaulah yang harus pergi, bukan aku. Kau bahkan seharusnya tidak pernah kembali!
+[name="Ilia"]Bahkan jika kau menemukan cara untuk menyembunyikan Originium di kulitmu, mereka <i>akan</i> mengetahui bahwa kau Terinfeksi. Lalu kau akan menderita nasib seratus kali lebih buruk daripada kematian yang cepat dan mudah—
+[name="Ilia"]Lagipula, hanya kau yang bisa memimpin rekan-rekan kita yang tak bersalah menuju keselamatan. Kau tidak bisa menolak.
+[charslot(slot="m",name="avg_npc_2224_1#9$1",focus="m")]
+[name="Kal'tsit"]Tapi kau juga punya alasan untuk hidup... Pikirkan Lyudmila, putrimu—
+[Dialog]
+[charslot]
+[name="Ilia"]Tolong, rawat dia.
+[name="Ilia"]Bawa dia pergi dari sini, jauh dari negeri ini, sejauh yang kau bisa... Heh, aku berharap dia bisa belajar darimu lebih lama lagi, tapi ya sudahlah.
+[name="Ilia"]Jangan katakan padanya apa yang terjadi di sini hari ini. Tidak ada hal baik yang akan datang darinya. Biarkan dia menjelajahi negeri ini dengan caranya sendiri.
+[charslot(slot="m",name="avg_npc_2224_1#3$1",focus="m")]
+[name="Kal'tsit"]Aku berjanji padamu. Aku akan membawanya jauh dari Ursus. Sampai dia bisa mengurus dirinya sendiri, dia akan aman.
+[name="Kal'tsit"]Dan aku berjanji ini padamu. Karyamu dan rekan-rekanmu tidak akan sia-sia.
+[Dialog]
+[charslot]
+[name="Ilia"]Itu lebih dari cukup bagiku...
+[name="Ilia"]...Ini pemikiran yang menarik. Dulu kita memilih membuka Sarkofagus ini, dan sekarang kita memilih untuk membiarkannya tertidur. Mana pilihan yang benar?
+[charslot(slot="m",name="avg_npc_2224_1#3$1",focus="m")]
+[name="Kal'tsit"]Kita melakukan apa yang kita anggap benar. Adapun jawabannya, mungkin terserah pada Lyudmila... atau bahkan anak-anaknya untuk menentukannya.
+[Dialog]
+[charslot]
+[name="Ilia"]Kurasa kau benar... Sekarang pergilah.
+[charslot(slot="m",name="avg_npc_2224_1#8$1",focus="m")]
+[name="Kal'tsit"]......
+[name="Kal'tsit"]Selamat tinggal, Ilia.
+[Dialog]
+[SoundVolume(volume=0,channel="a", fadetime=2)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[stopsound(channel="a")]
+[Background(image="bg_graduatecore", screenadapt="coverall", block=true)]
+[Delay(time=2)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=2, block=true)]
+[PlaySound(key="$d_gen_soldiersrun",volume=1)]
+[Delay(time=3.5)]
+[charslot(slot="m",name="avg_npc_1976_1#1$1",duration=1.5)]
+[PlaySound(key="$d_gen_walk_n",volume=0.6)]
+[Delay(time=2.5)]
+[name="Prajurit Angkatan Keempat"]Jadi kaulah yang terakhir?
+[Dialog]
+[charslot]
+[name="Ilia"]Yang terakhir apa?
+[name="Ilia"]Yang terakhir hidup di lab? Ya. Yang terakhir di negeri ini yang membenci kebiadabannya? Kurasa tidak.
+[charslot(slot="m",name="avg_npc_1976_1#1$1",focus="m")]
+[name="Prajurit Angkatan Keempat"]Kau tetap tinggal di belakang. Apa yang kau lakukan pada Sarkofagus?
+[Dialog]
+[charslot]
+[name="Ilia"]Oh, sekitar sepuluh detik yang lalu, fungsi inti Sarkofagus terkunci sepenuhnya. Kalian mau mengaktifkannya lagi? Kalian butuh satu abad.
+[name="Ilia"]Kalian—apa kalian ini, garda depan Angkatan Keempat yang haus darah? Kembalilah dan katakan pada Andrian bahwa rencananya untuk menggunakan monster ini sebagai senjata ekspansi wilayah baru saja gagal total.
+[name="Ilia"]Sayang sekali, Marsekal Andrian yang agung telah gagal lagi dan lagi. Tentaranya bahkan tak bisa menaklukkan laboratorium kecil, atau, sialan, bahkan seorang peneliti menyedihkan yang sendirian.
+[name="Ilia"]Baiklah, kalian boleh menggunakan wewenang kalian untuk mengambil nyawaku sekarang.
+[charslot(slot="m",name="avg_npc_1976_1#1$1",focus="m")]
+[name="Prajurit Angkatan Keempat"]Hm, lumayan, untuk bajingan keras kepala...
+[name="Prajurit Angkatan Keempat"]Kami akan melakukannya dengan caramu.
+[Dialog]
+[stopmusic(fadetime=2)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[PlaySound(key="$d_avg_piercechest",volume=1)]
+[Delay(time=3.5)]
+[Image(image="73_i01_1", xScale=1.08, yScale=1.08,screenadapt="coverall",fadetime=2)]
+[Delay(time=1)]
+[Blocker(a=0.5, r=0, g=0, b=0, fadetime=1, block=true)]
+[playMusic(intro="$dignified_intro", key="$dignified_loop", volume=0.6)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Bagi Kekaisaran Ursus, atau bahkan mungkin bagi seluruh negeri, Sarkofagus adalah penemuan revolusioner, yang mungkin ditakdirkan untuk era yang berbeda.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nAku pun pernah menaruh harapan yang tidak tepat waktu padanya. Tragedi yang terungkap di depan mataku, pada akhirnya, adalah hukumanku.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Pengorbanan tak berdosa dari para peneliti berbakat di institut ini...", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nTak diragukan itu adalah hukuman bagi negeri ini atas kesombongannya.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nBahkan jika dampak hukuman ini mungkin tidak sepenuhnya terwujud sampai jauh, jauh di kemudian hari.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Pada saat ini, aku hanya bisa menawarkan satu nasihat kecil.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nJika kau tidak lagi ingin terseret ke dalam siklus konflik politik dan balas dendam yang tak berujung ini...", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nJika kau percaya bahwa masih ada sesuatu yang berharga di negeri ini yang layak dilindungi dari rahang para manglerbeast—", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nMaka kuminta kau menyimpan surat ini dan menghentikan pengejaran tentara terhadap para penyintas laboratorium.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[delay(time=1.5)]
+[PlaySound(key="$d_avg_continuouswrite",volume=0.6)]
+[Sticker(id="st1", multi = true, text="Ini bukan ancaman maupun permohonan.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st1", multi = true, text="\n\nAku hanya berharap kau akan membuat keputusan yang tepat berdasarkan kepentingan dan hati nuranimu.", x=180,y=170, alignment="left", size=24, delay=0.04, width=700,duration=1.3,block = true)]
+[Sticker(id="st2", multi = true, text="Kepada Marquess Sheremetyevo Boris", x=180,y=500, alignment="center", size=24, delay=0.04, width=700,duration=0.5,block = true)]
+[PlaySound(key="$d_avg_paper1",volume=1)]
+[Sticker(id="st1",duration=1.3)]
+[Sticker(id="st2",duration=1.3)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=2.5, block=true)]
+[Delay(time=1.5)]
+[PlaySound(key="$d_avg_writerub",volume=1)]
+[Image(image="73_i01_2", xScale=1, yScale=1,screenadapt="coverall",fadetime=2.5)]
+[Delay(time=4.5)]
+[stopmusic(fadetime=2)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[image]
+[Background(image="bg_black", screenadapt="coverall", block=true)]
+[Delay(time=3)]
+[playMusic(intro="$loneliness_intro", key="$loneliness_loop", volume=0.6)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=1, block=true)]
+[Sticker(id="st1", multi = true, text="Pada tahun 1077, sebuah insiden berdarah terjadi di sudut tenggara Ursus. Bagi sebuah kekaisaran yang baru saja menderita perang saudara yang menghancurkan, itu bukanlah insiden yang mencolok.", x=300,y=300, alignment="center", size=24, delay=0.0001, width=720,duration=1.3,block = true)]
+[Sticker(id="st1",duration=1.3)]
+[Delay(time=2)]
+[Sticker(id="st3", multi = true, text="Mungkin butuh seratus tahun — ketika para sejarawan meninjau kembali masa-masa penuh gejolak ini dalam tumpukan tulisan lama mereka — agar semua orang benar-benar memahami bahwa apa yang terjadi di institut penelitian di Chernobog adalah lambang zamannya sekaligus sebuah benih.", x=300,y=300, alignment="center", size=24, delay=0.0001, width=720,duration=1.3,block = true)]
+[Sticker(id="st3",duration=1.3)]
+[Delay(time=2)]
+[Sticker(id="st5", multi = true, text="Bahkan jika, pada saat ini, ia terkubur jauh di bawah permafrost Ursus, menunggu waktunya untuk bertunas.", x=300,y=300, alignment="center", size=24, delay=0.0001, width=700,duration=1.3,block = true)]
+[Sticker(id="st5",duration=1.3)]
+[Delay(time=2)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[Background(image="bg_cellroomB", screenadapt="coverall", block=true)]
+[Delay(time=3)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=2, block=true)]
+[PlaySound(key="$d_avg_prisongate_open",volume=1)]
+[Delay(time=2.5)]
+[name="Suara Muda"]Di mana aku?
+[name="Suara Muda"]Apa yang terjadi dengan pengadilan militer? Apa yang terjadi dengan proses hukum yang semestinya?
+[name="Suara Muda"]Kenapa kalian membawaku ke sini? Dan di mana anak buahku?
+[name="Suara Penggerutu"]Diam.
+[name="Suara Muda"]Kalian harus membunuhku dulu.
+[name="Suara Penggerutu"]Kau sudah di hukuman mati. Tidak ada bedanya kami membunuhmu sekarang atau nanti.
+[name="Suara Penggerutu"]Sayangnya bagimu, para petinggi tidak punya waktu untuk mengurusi pemimpin penghasut sepertimu, jadi...
+[name="Suara Penggerutu"]Kau harus mendekam di sini saja. Dengarkan bagaimana anak buahmu di ruangan lain tetap diam?
+[name="Suara Muda"]Aku seorang prajurit, bukan penjahat. Begitu juga anak buahku!
+[name="Suara Penggerutu"]Sejak saat kau berani memberontak melawan Marsekal, seluruh formasimu tidak lagi menjadi bagian dari Angkatan Keempat yang mulia.
+[name="Suara Muda"]Aku melakukan hal yang benar, dan semua prajurit yang kalian sebut pengkhianat, dan sebenarnya semua orang Ursus yang punya hati nurani, tahu bahwa ini adalah hal yang benar untuk dilakukan.
+[name="Suara Penggerutu"]Tidak, Kapten Yakov Petrov.
+[name="Suara Penggerutu"]Yang kau lakukan adalah hal yang bodoh, dan kau menyeret keluarga dan teman-temanmu ke dalam kekacauan ini.
+[Dialog]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[Background(image="bg_deluxeroom", screenadapt="coverall", block=true)]
+[Delay(time=1)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=1, block=true)]
+[name="Anak Pendiam"]......
+[name="Anak Pendiam"]Ibu, tolong, duduklah dulu... Ibu gemetar.
+[name="Anak Pendiam"]Orang-orang dari tentara sudah pergi.
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="m")]
+[name="Wanita Linglung"]Tentara... Yakov...
+[name="Wanita Linglung"]Itu kau, Yakov?
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]......
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="m")]
+[name="Wanita Linglung"]Kau sudah kembali?
+[name="Wanita Linglung"]Tapi pohon apelnya belum berbunga... Terlalu cepat untuk liburan musim panasku.
+[name="Wanita Linglung"]Apa Marsekal Andrian memperlakukanmu dengan baik? Apa dia mengajakmu berpetualang? Bagaimana dengan pakaian yang kusuruh mereka bawakan untukmu? Apa ukurannya pas?
+[name="Wanita Linglung"]Penglihatanku buruk, jadi aku tidak bisa menyulam namamu di pakaian itu... tapi Sofia membantu. Kau selalu menyukai kerajinan tangannya—
+[name="Wanita Linglung"]Sofia?
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]Ibu.
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="m")]
+[name="Wanita Linglung"]Kau bukan Sofia.
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]Aku juga bukan Yakov. Aku bukan Kakak laki-laki maupun Kakak perempuan.
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="m")]
+[name="Wanita Linglung"]Siapa kau? Kenapa kau ada di rumahku? Seseorang—
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]Ibu, aku Tulin, putra bungsumu yang sudah lama pergi. Ibu ingat aku, kan?
+[name="Anak Pendiam"]Para pelayan sudah diberhentikan, dan kepala pelayan sudah pergi.
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="m")]
+[name="Wanita Linglung"]Apa yang kau katakan?
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]Yakov dipenjara. Sofia sudah menikah, tapi dia sibuk berlarian di Deity Grypherburg, berusaha mati-matian mengeluarkannya. Dia butuh uang untuk menyelesaikan beberapa masalah, dan kita harus membantu.
+[name="Anak Pendiam"]Lagipula, kita tidak bisa menyeret orang tak bersalah ke dalam nasib yang tidak pantas mereka terima, kan?
+[name="Anak Pendiam"]*hela napas...*
+[name="Anak Pendiam"]Apa pun masalahnya, tolong dengarkan apa yang akan kukatakan, Ibu. Ibu mungkin belum pernah mendengar hal-hal ini, tapi surat ini ditulis oleh Yakov di penjara.
+[name="Anak Pendiam"]Biar kubacakan untuk Ibu...
+[Dialog]
+[charslot]
+[PlaySound(key="$d_avg_paper1",volume=1)]
+[Delay(time=1)]
+Anak laki-laki itu berkata demikian dan membuka amplopnya, hanya untuk menemukan selembar kertas kosong.
+Dalam sekejap, wajahnya menjadi seputih lembaran di tangannya.
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]......
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="m")]
+[name="Wanita Linglung"]Yakov... Bukankah Yakov ada di tentara?
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]Tentara sudah ke sini, Ibu.
+[Dialog]
+[charslot]
+Anak laki-laki itu melipat lembaran kertas itu menjadi dua, sedikit demi sedikit, seolah membutuhkan waktu untuk melambat dan mencerna kebenaran.
+Lalu, ia memasukkan lipatan persegi kecil yang rapi itu ke saku dadanya, yang biasanya ditempati sapu tangan, untuk menyimpannya dekat dengan hatinya.
+[charslot(slot="m",name="avg_npc_2172_1#1$1",focus="none")]
+[name="Anak Pendiam"]Mereka bilang bahwa karena peran yang dimainkan Yakov dalam pemberontakan Angkatan Keempat...
+[name="Anak Pendiam"]Keluarga Petrov telah dicabut kebangsawanannya dan sekarang hanyalah rakyat biasa... untuk diasingkan ke Tambang Tundra Utara, Zona Pertambangan No. 9.
+[name="Anak Pendiam"]Kita berangkat besok.
+[Dialog]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[Background(image="bg_wilderness_1", screenadapt="coverall", block=true)]
+[Delay(time=1)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=1, block=true)]
+[charslot(slot="m",name="avg_npc_094",focus="m")]
+[name="Terinfeksi Putus Asa"]Pak Tua Peter sudah dikubur. Saatnya kita pergi.
+[name="Terinfeksi Putus Asa"]Pertama anak-anak kita, lalu istri kita, lalu orang tua kita... Berapa banyak lagi jenazah yang harus kita kubur?
+[name="Terinfeksi Putus Asa"]Apa yang kau lakukan, menulis surat? Untuk ibumu?
+[charslot(slot="m",name="avg_npc_094",focus="none")]
+[name="Anak Pendiam"]Bukan... Bukan surat. Aku hanya berusaha menuangkan semua yang kulihat ke dalam kata-kata. Jika kesempatannya tiba, kuharap orang-orang akan mengetahui semua yang telah terjadi.
+[charslot(slot="m",name="avg_npc_094",focus="m")]
+[name="Terinfeksi Putus Asa"]Kau masih punya tenaga untuk itu? Harus kuakui, aku benar-benar iri padamu.
+[name="Terinfeksi Putus Asa"]Aku tidak bisa berjalan jauh, dan kita masih belum sampai ke Tundra Utara.
+[charslot(slot="m",name="avg_npc_094",focus="none")]
+[name="Anak Pendiam"]Baru tiga bulan sejak kita meninggalkan Omska.
+[name="Anak Pendiam"]Mungkin sudah musim semi lagi saat kita sampai di tambang.
+[charslot(slot="m",name="avg_npc_094",focus="m")]
+[name="Terinfeksi Putus Asa"]Musim semi... Haha! Musim semi!
+[name="Terinfeksi Putus Asa"]Anak manis musim panasku. Kau pikir ada musim semi di tundra...?
+[charslot(slot="m",name="avg_npc_094",focus="none")]
+[name="Anak Pendiam"]Ya, musim semi. Asalkan kita sampai di sana.
+[charslot(slot="m",name="avg_npc_094",focus="m")]
+[name="Terinfeksi Putus Asa"]Ibumu selamat karena dia buta dan pikun.
+[name="Terinfeksi Putus Asa"]Dia tidak harus menderita rasa sakit pengasingan, dan kau terhindar dari keharusan menguburnya seperti wanita tanpa nama. Berkat itu, kau begitu optimis, kau nyaris seperti orang gila.
+[name="Terinfeksi Putus Asa"]Tapi... apa hakmu?
+[name="Terinfeksi Putus Asa"]Apa hakmu?
+[name="Terinfeksi Putus Asa"]Kau juga penjahat yang diasingkan, namun orang sepertimu mendapat perlakuan khusus. Kau tidak harus menyaksikan setiap anggota keluargamu perlahan menghembuskan napas terakhir, tubuh mereka perlahan menjadi dingin.
+[name="Terinfeksi Putus Asa"]Apa karena aku dulunya hanya kuli angkut yang tak berharga sebelum menjadi Terinfeksi?
+[name="Terinfeksi Putus Asa"]Apa salahku? Dan apa yang kau lakukan dengan <i>benar</i>?
+[Dialog]
+[charslot]
+Orang Terinfeksi itu bergumam. Ia ingin meneriakkan pikiran di benaknya lebih dari siapa pun, tapi ia terjebak di bawah tatapan tajam para penjaga.
+Anak laki-laki itu menggelengkan kepala dan mendekat ke arah orang Terinfeksi itu.
+[charslot(slot="m",name="avg_npc_094",focus="none")]
+[name="Anak Pendiam"]Aku memang istimewa, ya... Dan itu bukan karena kerja kerasku sendiri. Untuk itu, aku merasa malu.
+[name="Anak Pendiam"]Tapi pertanyaan yang kau ajukan adalah pertanyaan yang juga sedang kucari jawabannya.
+[charslot(slot="m",name="avg_npc_094",focus="m")]
+[name="Terinfeksi Putus Asa"]Apa?
+[charslot(slot="m",name="avg_npc_094",focus="none")]
+[name="Anak Pendiam"]Mengapa sebagian dari kita terlahir istimewa, sementara yang lain terlahir direndahkan? Mengapa kita saling berlawanan, padahal kita semua manusia? Apa yang bisa kita lakukan untuk membebaskan diri dari status quo?
+[name="Anak Pendiam"]Akan kukatakan padamu. Aku tidak tahu.
+[name="Anak Pendiam"]Tapi instingku mengatakan bahwa kita setidaknya perlu bertahan hidup dan bangkit kembali.
+[name="Anak Pendiam"]Hanya ketika kita berdiri bersama dan menggabungkan kekuatan, kita bisa terus memikirkan di mana letak masalahnya dan menemukan cara untuk mengubah sesuatu.
+[charslot(slot="m",name="avg_npc_094",focus="m")]
+[name="Terinfeksi Putus Asa"]Apa yang kau bicarakan—
+[Dialog]
+[charslot]
+Anak laki-laki itu tiba-tiba mengangkat kepalanya dan menatap mata bingung pria Terinfeksi itu.
+[charslot(slot="m",name="avg_npc_094",focus="none")]
+[name="Anak Pendiam"]Anggap saja aku bicara omong kosong.
+[name="Anak Pendiam"]Menurutku, orang-orang sepertimu yang tidak punya apa-apa adalah penguasa sejati negeri ini.
+[charslot(slot="m",name="avg_npc_094",focus="m")]
+[name="Terinfeksi Putus Asa"]......
+[charslot(slot="m",name="avg_npc_094",focus="none")]
+[name="Anak Pendiam"]Untuk sementara, tolong, naiklah ke punggungku. Setidaknya, aku masih punya sedikit tenaga. Aku bisa menggendongmu sebentar.
+[Dialog]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[Background(image="bg_snow_2", screenadapt="coverall", block=true)]
+[Delay(time=2)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=1, block=true)]
+[animtext(id = "at1", name = "group_location_stamp", style="avg_both", pos = "-400,-200", block = false)]<p=1>Ursus, Tambang Kesembilan Dataran Utara</><p=2>Musim Dingin 1099</>
+[delay(time=3)]
+[animtextclean]
+[delay(time=1)]
+[Blocker(a=0.3, r=0, g=0, b=0, fadetime=2, block=true)]
+[PlaySound(key="$d_avg_paper1",volume=1)]
+[delay(time=1.5)]
+[Subtitle(text="'...Di Iberia, orang hampir tidak pernah saling menatap, seolah bertatap mata adalah dosa, dan seolah melakukannya akan melanggar keyakinan yang dipegang teguh.", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Aku juga menyaksikan perilaku serupa di tambang-tambang Ursus, kawasan kumuh Leithanien, dan pabrik-pabrik bawah tanah Victoria.", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Awalnya, kuduga mereka takut melihat dalam wajah mereka yang tertutup jelaga keputusasaan yang sama seperti yang mereka rasakan di hati. Baru belakangan aku sadar itu karena mata mereka hanya punya sedikit ruang untuk apa pun selain urgensi bertahan hidup.", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Kalau begitu, siapa yang bisa menyalahkan mereka atas diam mereka dan karena gagal memperhatikan sesamanya, karena gagal memandang masa depan yang lebih jauh lagi, karena gagal berdiri bersama untuk bangkit melawan para penindas mereka?'", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="...", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Negeri ini terhampar jauh dan luas. Aku berkelana ke seluruh Ursus, lalu menuju negeri-negeri yang lebih jauh lagi. Dalam perjalananku, aku terus mengatakan kepada mereka yang telah kehilangan segalanya — atau mungkin tak pernah benar-benar memiliki apa pun: Kalianlah penguasa sejati negeri ini.", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Seperti keadaan saat ini, dan kita belum melihat perubahan nyata apa pun, kata-kataku terasa tak lebih dari ejekan, namun aku harus terus mengatakannya. Hanya dengan menanam benih-benih inilah mereka mungkin secara bawah sadar menyadari kebenaran di balik kata-kataku dan membiarkannya bertunas dalam hati mereka.", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Ketika seseorang benar-benar tidak punya apa-apa, ia tidak punya apa-apa untuk kehilangan, dan itu memberinya tekad yang paling teguh. Kebenaran yang sama ada dalam diri kita semua.'", x=300, y=330, alignment="center", size=24, delay=0.04, width=700)]
+[subtitle]
+[PlaySound(key="$d_avg_paper1",volume=1)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=2, block=true)]
+[PlaySound(key="$rungeneral",volume=1)]
+[Delay(time=1)]
+[charslot(slot="m",name="avg_npc_1970_1#1$1",duration=1.5)]
+[Delay(time=2)]
+[name="Penambang Gesit"]Bos!
+[name="Penambang Gesit"]Kami semua sudah berkemas, siap berangkat. Bagaimana denganmu?
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="none")]
+[name="Pemuda Perenung"]Hm...
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="m")]
+[name="Penambang Gesit"]Bos?
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="none")]
+[name="Pemuda Perenung"]Uh... Oh! Benar. Ayo berangkat.
+[name="Pemuda Perenung"]Terima kasih sudah menjemputku. Aku juga sudah berkemas—
+[name="Pemuda Perenung"]Uhh.
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="m")]
+[name="Penambang Gesit"]Kau mengeluarkan semua barang ini lagi? Berantakan sekali... Sini, kubantu berkemas.
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="none")]
+[name="Pemuda Perenung"]Terima kasih!
+[Dialog]
+[PlaySound(key="$d_avg_clothmovement",volume=1)]
+[Delay(time=1.5)]
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="m")]
+[name="Penambang Gesit"]Aku datang ke tambang belakangan, aku belum pernah melihat orang yang mengirimi surat itu. Apa dia benar-benar meninggalkan tambang dan terus menulis untukmu?
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="none")]
+[name="Pemuda Perenung"]Ya.
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="m")]
+[name="Penambang Gesit"]Baru pertama kali ini aku mendengar ada orang yang begitu merindukan kehidupan di tambang.
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="none")]
+[name="Pemuda Perenung"]Mungkin bukan tambangnya yang ia rindukan, tapi orang-orangnya.
+[name="Pemuda Perenung"]Seingatku, ketika kabar tahanan politik yang diampuni pertama kali sampai ke Tundra Utara, reaksi pertamanya bukanlah sukacita. Melainkan kekhawatiran.
+[name="Pemuda Perenung"]Ia khawatir kami tidak akan bisa pergi seperti dirinya, dan teorinya tidak akan pernah terbukti...
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="m")]
+[name="Penambang Gesit"]Tapi pada akhirnya ia tetap pergi.
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="none")]
+[name="Pemuda Perenung"]Tentu saja. Ia bilang ia akan berkelana ke seluruh Ursus, dan sekarang kita juga meninggalkan tempat ini, kan?
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="m")]
+[name="Penambang Gesit"]Kalau begitu ayo berangkat, Bos.
+[name="Penambang Gesit"]Oh ya, aku mulai memanggilmu 'Bos' karena semua orang di sini memanggilmu begitu, tapi kupikir, kau pasti punya nama asli, kan?
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="none")]
+[name="Pemuda Perenung"]Hah, apa aku benar-benar belum pernah memberitahumu?
+[name="Pemuda Perenung"]Hm... Tulin. Kau bisa memanggilku Tulin.
+[charslot(slot="m",name="avg_npc_1970_1#1$1",focus="m")]
+[name="Penambang Gesit"]Keren, 'Tulin.' Nama yang bagus. Sini, kubantu kau berdiri.
+[Dialog]
+[charslot]
+[PlaySound(key="$d_avg_clothmovement",volume=1)]
+[Delay(time=1.5)]
+[name="Tulin"]Terima kasih...
+[name="Tulin"]Ya, ayo cepat keluar dari sini.
+[name="Tulin"]Selagi salju masih tenang, dan sebelum orang-orang di rumah hangat itu berubah pikiran.
+[Dialog]
+[stopmusic(fadetime=2)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=0, block=true)]
+[Blocker(a=1, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot]
+[Background(image="72_g10_hallway", screenadapt="coverall", block=true)]
+[Delay(time=2)]
+[playMusic(key="$darkness_03_loop", volume=0.6)]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=1, block=true)]
+[animtext(id = "at1", name = "group_location_stamp", style="avg_both", pos = "-400,-200", block = false)]<p=1>Ursus, Saint Junburg, Koridor Luar Aula Dewan Kekaisaran</><p=2>Awal Musim Dingin 1102</>
+[delay(time=3)]
+[animtextclean]
+[delay(time=1)]
+[Blocker(a=0.3, r=0, g=0, b=0, fadetime=2, block=true)]
+[PlaySound(key="$d_avg_paper1",volume=1)]
+[Subtitle(text="'...Penyelidikan menunjukkan bahwa pesan-pesan yang sangat provokatif yang ditinggalkan oleh para penghasut semuanya adalah kutipan dari Yakov Petrov, seorang penjahat perang yang mendapatkan balasan setimpal selama Pemberontakan Besar.", x=300, y=300, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Selagi di hukuman mati, ia menulis sebuah wasiat...'", x=300, y=300, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Siapa yang salah atas Pemberontakan Katorga? Apa yang harus kita lakukan sekarang? Bagaimana kita menyelamatkan anak-anak muda ini yang tidak tahu apa-apa selain pemberontakan?'", x=300, y=300, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="...", x=300, y=300, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Sementara kondisi Ketua kini sudah stabil, dalang di balik upaya pembunuhan itu masih buron.", x=300, y=300, alignment="center", size=24, delay=0.04, width=700)]
+[Subtitle(text="'Polisi Deity Grypherburg menghimbau semua orang untuk tetap di dalam rumah setelah malam tiba untuk menghindari kecurigaan dan mengganggu operasi pencarian.'", x=300, y=300, alignment="center", size=24, delay=0.04, width=700)]
+[subtitle]
+[Blocker(a=0, r=0, g=0, b=0, fadetime=2, block=true)]
+[charslot(slot="m",name="avg_188_helage_1#1$1",duration=1.5)]
+[Delay(time=2)]
+[name="Prajurit Khidmat"](Membolak-balik koran)
+[charslot(slot="m",name="avg_npc_2169_1#1$1",focus="m")]
+[name="Pelayan Gugup"]......
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Prajurit Khidmat"](Menutup koran)
+[charslot(slot="m",name="avg_npc_2169_1#1$1",focus="m")]
+[name="Pelayan Gugup"]...!
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Prajurit Khidmat"]<i>Zdravstvuyte, gospodin.</i> Bisakah kau ambilkan koran yang lebih baru?
+[charslot(slot="m",name="avg_npc_2169_1#1$1",focus="m")]
+[name="Pelayan Gugup"]Uh. M-maaf, itu akan memerlukan persetujuan terlebih dahulu.
+[name="Pelayan Gugup"]Koran dan bahan bacaan lounge ini dirawat setiap hari oleh seorang pelayan. Aku tidak bisa begitu saja menyulapnya dari udara tipis untukmu.
+[name="Pelayan Gugup"]Lagipula, kau adalah seorang Terinfeksi. Kau mungkin diizinkan masuk, tapi aku tidak tahu apakah kau benar-benar punya izin untuk membaca ini—
+[Dialog]
+[charslot]
+[PlaySound(key="$rungeneral",volume=1)]
+[Delay(time=0.5)]
+[charslot(slot="m",name="avg_npc_2162_1#1$1",duration=1)]
+[Delay(time=1.5)]
+[name="Bangsawan Tergesa"]*batuk*!
+[charslot(slot="m",name="avg_npc_2169_1#1$1",focus="m")]
+[name="Pelayan Gugup"]Gospodin Gorchikov—maksudku, Jenderal!
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Bangsawan Tergesa"]Kau boleh memanggilku Wakil Ketua di sini. Terima kasih atas bantuanmu. Aku yang akan menangani sisanya.
+[charslot(slot="m",name="avg_npc_2169_1#1$1",focus="m")]
+[name="Pelayan Gugup"]Apa? Mungkinkah... ini tamumu?
+[name="Pelayan Gugup"]<i>Bozhe moy</i>... Aku bodoh sekali! Mohon terimalah permintaan maafku yang tulus, gospodin, atas kata-kataku—
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Prajurit Khidmat"]Begitulah adanya. Apa yang kau katakan adalah kebenaran.
+[name="Prajurit Khidmat"]Memang, aku adalah seorang Terinfeksi.
+[charslot(slot="m",name="avg_npc_2169_1#1$1",focus="m")]
+[name="Pelayan Gugup"]Korannya. Kau, aku... Aku—
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Bangsawan Tergesa"]*hela napas...* Lakukan saja seperti yang kukatakan, dan biar aku menangani sisanya!
+[Dialog]
+[charslot(slot="m",name="avg_npc_2169_1#1$1",focus="m")]
+[Delay(time=0.5)]
+[charslot(duration=1.5)]
+[PlaySound(key="$rungeneral",volume=1)]
+[Delay(time=2)]
+[charslot(slot="m",name="avg_188_helage_1#3$1",focus="m")]
+[name="Prajurit Khidmat"]......
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Bangsawan Tergesa"]......
+[charslot(slot="m",name="avg_188_helage_1#2$1",focus="m")]
+[name="Prajurit Khidmat"]'Jenderal?'
+[charslot(slot="m",name="avg_npc_2162_1#4$1",focus="m")]
+[name="Bangsawan Tergesa"]Tolong, jangan menggodaku... Kau tahu lebih baik dari siapa pun apakah aku akan menjadi jenderal atau tidak.
+[charslot(slot="m",name="avg_188_helage_1#2$1",focus="m")]
+[name="Prajurit Khidmat"]Kau tidak sekeras ini pada dirimu sendiri sebelumnya, Vasily.
+[charslot(slot="m",name="avg_npc_2162_1#2$1",focus="m")]
+[name="Vasily"]Dan kau tidak semudah ini diajak bicara, untuk seorang perwira tentara.
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Prajurit Khidmat"]Pria yang berdiri di hadapanmu sekarang hanyalah seorang prajurit Terinfeksi biasa, bukan lagi instruktur Pengawal Kekaisaran.
+[name="Prajurit Khidmat"]Kau masih ingat namaku, kan? Panggil aku Hellagur.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Baiklah, Gospodin Hellagur. Bagaimana rasanya kembali ke Grypherburg? Ini bukan waktu untuk jalan-jalan, tapi tetap saja.
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Jauh lebih tenang dari yang kuduga. Banyak hal telah berubah, begitu banyak sehingga hampir tidak ada yang tersisa dari masa lalu.
+[charslot(slot="m",name="avg_npc_2162_1#3$1",focus="m")]
+[name="Vasily"]Benar. Begitu banyak yang berubah, dan siapa yang bisa mengatakan apakah perubahan ini lebih baik atau lebih buruk?
+[name="Vasily"]Para pengusaha semakin kaya. Berkat itu, kota ini menjadi tempat yang lebih indah. Di saat yang sama, kesederhanaan dan semua kebajikan kita yang lain kini kurang dihargai.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Mungkin kau sudah mendengar. Yang Mulia Kaisar akan membangun yang disebut 'forum warga' dan menyerahkan semua pengambilan keputusan kepada rakyat biasa Grypherburg.
+[name="Vasily"]Dan sekarang, kita semua bisa mengatakan bahwa para bangsawan akhirnya menyerah pada satu-satunya pekerjaan yang masih mereka miliki dan menyerahkannya kepada rakyat jelata.
+[charslot(slot="m",name="avg_188_helage_1#9$1",focus="m")]
+[name="Hellagur"]Kedengarannya kau sama sekali tidak setuju dengan ini.
+[charslot(slot="m",name="avg_npc_2162_1#4$1",focus="m")]
+[name="Vasily"]Bukan urusanku untuk setuju atau tidak setuju, tapi jika ada seseorang di luar sana yang bisa menyelesaikan semua masalah yang dihadapi masyarakat ini, tidak masalah siapa orang itu.
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Ini tidak terdengar seperti sesuatu yang akan dikatakan wakil ketua, dengan semua wewenangnya.
+[charslot(slot="m",name="avg_npc_2162_1#3$1",focus="m")]
+[name="Vasily"]Aku tidak pernah suka memamerkan kekuasaanku. Kau tahu itu lebih baik dari siapa pun.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Ngomong-ngomong, aku terkejut mereka tidak menyita pedangmu ketika kau memasuki kota.
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Oh, yang ini. Mereka hanya mencatatnya. Aku tidak menerima terlalu banyak... perlakuan khusus. Ini hanya replika, dan yang belum diasah. Mematikan seperti sebongkah besi tua. Mungkin itu sebabnya.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Di mana yang asli?
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Kuberikan kepada seseorang yang kupercaya.
+[charslot(slot="m",name="avg_npc_2162_1#3$1",focus="m")]
+[name="Vasily"]Seseorang yang kau percaya...
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Aku mengerti kau punya seorang putri.
+[charslot(slot="m",name="avg_npc_2162_1#2$1",focus="m")]
+[name="Vasily"]Ya, benar. Jika nanti ada waktu, aku ingin sekali memperkenalkannya padamu. Dia telah mendengar banyak kisah tentang pencapaianmu, dan dia sangat menghormatimu.
+[name="Vasily"]Dan bukan hanya dia. Banyak di Pengawal Kekaisaran hari ini masih mengingat namamu.
+[name="Vasily"]Sudah beberapa tahun sejak kita pensiun, tapi kisah-kisah itu masih berkibar di atas Akademi Pengawal Kekaisaran seperti panji. Jika berkenan, aku ingin mengajakmu berkunjung.
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Terima kasih karena menyimpan pengorbanan-pengorbanan itu begitu dekat di hatimu, tapi aku sungguh tidak berniat menjadi panji lagi.
+[name="Hellagur"]Aku di sini karena alasan lain. Kau pasti sudah tahu bahwa Rhodes Island telah mendirikan kantor di sini di Grypherburg.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Aku sangat menyadarinya. Aku bahkan menandatangani beberapa dokumen atas nama Ketua.
+[charslot(slot="m",name="avg_npc_2162_1#4$1",focus="m")]
+[name="Vasily"]*hela napas...* Bahkan jika sikap kami terhadap Terinfeksi sudah melunak, konflik mengenai mereka tetap setajam sebelumnya.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Namun, jika kita berbicara tentangmu secara pribadi—aku akan senang mengambil kesempatan ini untuk memulihkan kehormatanmu di Grypherburg.
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Aku tidak butuh kekaisaran memulihkan identitas atau kehormatanku.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Lalu apa yang kau butuhkan?
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]Sederhananya, apa yang dibutuhkan Rhodes Island adalah tepat apa yang kubutuhkan.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Lebih spesifiknya, maksudmu—
+[charslot(slot="m",name="avg_188_helage_1#3$1",focus="m")]
+[name="Hellagur"]'Tolong informasikan kepada Ketua Witte bahwa orang-orang Rhodes Island yang ditunjuk telah berangkat ke Deity Grypherburg.'
+[name="Hellagur"]Jika perhitungan waktuku tepat, mereka seharusnya sudah sampai di kantor.
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Oh...
+[Dialog]
+[charslot]
+[PlaySound(key="$rungeneral",volume=1)]
+[Delay(time=1)]
+[charslot(slot="m",name="avg_npc_082",duration=1.5)]
+[Delay(time=2)]
+[name="Prajurit Gugup"]Ketua—
+[name="Prajurit Gugup"]Apa Ketua ada di sini?!
+[charslot(slot="m",name="avg_npc_2162_1#1$1",focus="m")]
+[name="Vasily"]Aku wakil ketua. Ada apa?
+[charslot(slot="m",name="avg_npc_082",focus="m")]
+[name="Prajurit Gugup"]Aku... aku punya laporan!
+[name="Prajurit Gugup"]A-Angkatan Pertama—
+[Dialog]
+[charslot]
+Prajurit itu berusaha sebaik mungkin mengeluarkan kata benda dari mulutnya, tapi ia membeku ketika melihat Hellagur berdiri di samping.
+Vasily menggelengkan kepala untuk memberi isyarat bahwa tidak ada yang perlu dikhawatirkan.
+[charslot(slot="m",name="avg_npc_2162_1#9$1",focus="m")]
+[name="Vasily"]Ada apa dengan Angkatan Pertama?
+[charslot(slot="m",name="avg_npc_082",focus="m")]
+[name="Prajurit Gugup"]Senjata pemusnah massal baru yang telah dikembangkan Angkatan Pertama... Uji tembaknya berhasil!
+[charslot(slot="m",name="avg_npc_2162_1#9$1",focus="m")]
+[name="Vasily"]Lalu, apa masalahnya?
+[charslot(slot="m",name="avg_npc_082",focus="m")]
+[name="Prajurit Gugup"]Masalahnya adalah... senjata itu tidak menggunakan Originium... atau sumber energi apa pun yang pernah kami gunakan!
+[charslot(slot="m",name="avg_npc_2162_1#5$1",focus="m")]
+[name="Vasily"]Apa?
+[charslot(slot="m",name="avg_188_helage_1#1$1",focus="m")]
+[name="Hellagur"]......
+[Dialog]
+[Blocker(a=1, r=0,g=0, b=0, fadetime=2, block=true)]
+[stopmusic(fadetime=2)]
+[charslot]
+[Image]

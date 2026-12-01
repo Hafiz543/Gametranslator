@@ -10,10 +10,12 @@ import 'package:game_translator/services/translator.dart';
 import 'package:game_translator/services/zip_service.dart';
 import 'package:xml/xml.dart';
 
-// File asli dari workspace (bukan fixture buatan).
-const _spellsXml = '/home/hatch/workspace/user/files/Spells.xml';
-const _arkTxt =
-    '/home/hatch/workspace/arknights-17-1-id/story/obt/main/level_st_17-01.txt';
+// Fixture asli (bukan buatan) yang ikut di-commit di test_assets/,
+// supaya tes jalan di mana saja termasuk runner GitHub Actions.
+// Dulu path-nya absolut ke /home/hatch/workspace/... sehingga 5 tes
+// gagal di runner karena file-nya tidak ada di sana.
+const _spellsXml = 'test_assets/Spells.xml';
+const _arkTxt = 'test_assets/level_st_17-01.txt';
 
 void main() {
   test('Deteksi Spells.xml asli (One Step From Eden, EN)', () {
